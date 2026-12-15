@@ -122,17 +122,48 @@ form [aria-invalid=true]{border-color:#b0402a}
 .ztxt{order:-1;background:#14233a;color:#f3ecdd;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
 @media(max-width:600px){.ztxt{display:none}}
 @media(prefers-reduced-motion:reduce){.zebra>svg{transition:none}}
+
+/* Animationen */
+.logo{position:relative}
+.anim nav .logo b{display:inline-block;animation:lgb .9s cubic-bezier(.2,.7,.2,1) both}
+.anim nav .logo .cc{display:inline-block;clip-path:inset(0 100% 0 0);animation:lgw 1.1s cubic-bezier(.65,0,.35,1) .35s forwards}
+nav .logo::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:lgu .8s ease-out 1.3s forwards}
+@keyframes lgb{from{opacity:0;transform:translateY(8px)}}
+@keyframes lgw{to{clip-path:inset(0 0 0 0)}}
+@keyframes lgu{to{transform:scaleX(.55)}}
+.anim .hero .k{animation:up .8s ease-out .2s both}
+.hero h1 .w{display:inline-block;white-space:pre}
+.anim .hero h1 .w{opacity:0;transform:translateY(.45em);filter:blur(4px);animation:wd .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.07s)}
+@keyframes wd{to{opacity:1;transform:none;filter:none}}
+.anim .hero p,.anim .hero .acts{animation:up .9s ease-out 1.1s both}
+.anim .art{animation:artin 1.4s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes artin{from{opacity:0;clip-path:inset(12% 0 0 0 round 28px 28px 200px 28px)}to{opacity:1;clip-path:inset(0 0 0 0 round 28px 28px 200px 28px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .sig{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .3s}
+.anim .sig.in{clip-path:inset(0 0 0 0)}
+.anim .bar i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.anim .themes.in .bar i{transform:none}
+.anim .themes.in .bar:nth-child(2) i{transition-delay:.12s}.anim .themes.in .bar:nth-child(3) i{transition-delay:.24s}.anim .themes.in .bar:nth-child(4) i{transition-delay:.36s}
+.zebra>svg{animation:elw 8s ease-in-out 4s infinite}
+@keyframes elw{0%,86%,100%{transform:none}88%{transform:translateY(-6px) rotate(-6deg)}90%{transform:rotate(4deg)}92%{transform:translateY(-3px) rotate(-3deg)}94%{transform:none}}
+.zebra .bub::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #25d366;animation:wap 2.6s ease-out infinite}
+@keyframes wap{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.ztxt{animation:up .6s ease-out 2.2s both}
+@media(prefers-reduced-motion:reduce){.anim *,.anim *::before,.anim *::after,nav .logo::after,.zebra>svg,.zebra .bub::after,.ztxt{animation:none!important;transition:none!important}.anim .rv,.anim .hero h1 .w{opacity:1;transform:none;filter:none}.anim .sig,.anim nav .logo .cc{clip-path:none}.anim .bar i{transform:none}nav .logo::after{transform:scaleX(.55)}}
 footer{background:var(--navy);color:#cfd5df;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer .logo{color:#f3ecdd}
 .foot a{margin-right:18px}
 </style>
+<script>document.documentElement.classList.add("anim")</script>
 </head>
 <body>
 <div class="draft"><span lang="de">Entwurf zur Abstimmung mit Cece: Fotos aus ihren Airbnb-Inseraten (Originale in voller Auflösung folgen), Gästestimmen erst nach ihrer Freigabe veröffentlichen.</span><span lang="en">Draft for review with Cece: photos from her Airbnb listings (full-resolution originals to follow), guest quotes need her approval before going live.</span></div>
 
 <nav><div class="in">
-<a class="logo" href="#top"><b>by</b> Cece</a>
+<a class="logo" href="#top"><b>by</b> <span class="cc">Cece</span></a>
 <div class="links">
 <a href="#stays"><span lang="de">Unterkünfte</span><span lang="en">Stays</span></a>
 <a href="#amen"><span lang="de">Ausstattung</span><span lang="en">Amenities</span></a>
@@ -340,6 +371,13 @@ document.documentElement.lang=L;
 document.getElementById('lang').addEventListener('click',()=>{document.body.classList.toggle('en');try{localStorage.setItem('bycece-lang',document.body.classList.contains('en')?'en':'de')}catch(e){}draw()});
 try{if(localStorage.getItem('bycece-lang')=='en')document.body.classList.add('en')}catch(e){}
 draw();
+{const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(const h of document.querySelectorAll('.hero h1 span[lang]')){let i=0;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w" style="--i:${i++}">${w}</span>`).join(' ')}
+const sel='section h2, section > .in > p, .stay, .am > div, .quotes figure, .walk li, .strip button, form, .bv > *';
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+const mark=()=>{for(const p of document.querySelectorAll('.stays,.am,.quotes,.walk,.strip')){[...p.children].forEach((c,i)=>c.style.setProperty('--d',i%6))}for(const el of document.querySelectorAll(sel)){if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}}for(const el of document.querySelectorAll('.sig,.themes'))io.observe(el)};
+mark();document.getElementById('lang').addEventListener('click',()=>setTimeout(mark,0));
+const fact=document.querySelector('.facts strong');if(fact&&!R){const t=4.86;let st=null;const step=ts=>{st??=ts;const p=Math.min(1,(ts-st)/1400),v=t*(1-(1-p)**3);fact.textContent=v.toFixed(2).replace('.',',');if(p<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),900)}}
 const CECE_MAIL='info@cececonsult.com', CECE_WA='254113056580';
 const L=()=>document.body.classList.contains('en')?'en':'de';
 const sel=document.getElementById('r-stay');
