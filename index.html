@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>by Cece</title>
+<meta name="claude:search" content="A bilingual (German and English) holiday rental website for garden cottages and an apartment near a tropical beach. Visitors read about the host, compare three stays with their ratings and book through Airbnb links. Ivory, navy and gold with photos of garden cottages, a makuti shelter and a bright apartment, plus a swipeable photo gallery per stay, set in a Bodoni serif and Montserrat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ec,#0f1a2b);--bg2:light-dark(#f2e9d8,#14233a);
+--ink:light-dark(#14233a,#f3ecdd);--soft:light-dark(#4a5568,#b9c0cc);
+--navy:light-dark(#14233a,#0a1322);--gold:light-dark(#a8812f,#d6b25e);
+--leaf:light-dark(#3f6b4a,#7fae84);--card:light-dark(#fffdf7,#182a44);--line:light-dark(#e3d7bf,#2a3d5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(40px,6vw,64px)}h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.en [lang=de],body:not(.en) [lang=en]{display:none}
+.draft{background:var(--gold);color:#14233a;font-size:13px;text-align:center;padding:6px 16px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{font-family:"Bodoni Moda",serif;font-size:26px;font-style:italic;text-decoration:none;margin-right:auto}
+.logo b{font-style:normal;font-weight:600;color:var(--gold)}
+.links{display:flex;gap:20px;font-size:14px}.links a{text-decoration:none}.links a:hover{color:var(--gold)}
+@media(max-width:820px){.links{display:none}}
+button,.btn{font:600 14px Montserrat,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--gold);background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.solid{background:var(--gold);color:#14233a}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .k{color:var(--gold);font-size:15px;font-weight:500;margin-bottom:14px}
+.hero p{font-size:17px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.art{border-radius:28px 28px 200px 28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,35,58,.45)}
+.art img{width:100%;aspect-ratio:4/3;object-fit:cover;animation:zoom 30s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.art img{animation:none}html{scroll-behavior:auto}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+.facts div{font-size:14px;color:var(--soft)}.facts strong{display:block;font-family:"Bodoni Moda",serif;font-size:38px;font-weight:400;color:var(--ink);line-height:1.1}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.navy{background:var(--navy);color:#f3ecdd}
+.navy p{color:#cfd5df}
+.wel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+.wel blockquote{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0;color:#f3ecdd}
+.wel .sig{font-family:"Bodoni Moda",serif;font-style:italic;font-size:30px;color:#d6b25e;margin-top:10px}
+@media(max-width:820px){.wel{grid-template-columns:1fr}}
+.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+@media(max-width:960px){.stays{grid-template-columns:1fr}}
+.stay{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.stay .pic{aspect-ratio:4/3;position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;cursor:pointer;overflow:hidden}.stay .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.stay .pic:hover img{transform:scale(1.04)}
+.stay .pic span{position:absolute;right:12px;bottom:12px;background:rgba(20,35,58,.82);color:#f3ecdd;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:32px}
+.strip button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;min-height:0}.strip img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+dialog{border:0;padding:0;background:#0a1322;color:#f3ecdd;width:min(1100px,100vw);max-width:100vw;max-height:100vh;border-radius:18px}
+dialog::backdrop{background:rgba(5,10,20,.85)}
+.gh{display:flex;align-items:center;gap:10px;padding:10px 14px}.gh h3{margin:0 auto 0 0;font-size:22px}
+.gh button{color:#f3ecdd}
+.gs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gs figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;justify-content:center;background:#000}
+.gs img{max-height:min(78vh,900px);width:auto;max-width:100%;object-fit:contain}
+.gc{padding:8px 14px 14px;font-size:14px;color:#cfd5df}
+@media(prefers-reduced-motion:reduce){.stay .pic img{transition:none}}
+.stay .b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rate{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--soft)}
+.rate b{color:var(--ink);font-size:16px}.star{color:var(--gold)}
+.tag{font-size:12px;font-weight:600;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 10px}
+.stay ul{margin:6px 0 16px;padding-left:18px;font-size:15px;color:var(--soft)}
+.stay .btn{margin-top:auto;align-self:flex-start}
+.am{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:32px}
+.am div{background:var(--bg2);padding:22px}
+.am b{display:block;font-family:"Bodoni Moda",serif;font-size:21px;font-weight:400;margin-bottom:4px}
+.am span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.am{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.am{grid-template-columns:1fr}}
+.alt{background:var(--bg2)}
+#safeList{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){#safeList{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){#safeList{grid-template-columns:1fr}}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+@media(max-width:820px){.quotes{grid-template-columns:1fr}}
+.quotes figure{margin:0;padding:28px;background:var(--card);border-radius:22px;border:1px solid var(--line)}
+.quotes blockquote{margin:0 0 16px;font-family:"Bodoni Moda",serif;font-size:24px;line-height:1.3}
+.quotes figcaption{font-size:14px;color:var(--soft)}
+.themes{margin-top:40px;display:grid;gap:10px;max-width:640px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--leaf)}
+.bar span:last-child{text-align:right;font-weight:600}
+.small{font-size:13px;color:var(--soft)}
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+@media(max-width:820px){.loc{grid-template-columns:1fr}}
+.walk{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.walk li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.walk li>span{max-width:46ch}.walk li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;color:var(--gold);white-space:nowrap}
+.bv{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.bv h2{margin:0}
+footer{background:var(--navy);color:#cfd5df;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .logo{color:#f3ecdd}
+.foot a{margin-right:18px}
+</style>
+</head>
+<body>
+<div class="draft"><span lang="de">Entwurf zur Abstimmung mit Cece: Fotos aus ihren Airbnb-Inseraten (Originale in voller Auflösung folgen), Gästestimmen erst nach ihrer Freigabe veröffentlichen.</span><span lang="en">Draft for review with Cece: photos from her Airbnb listings (full-resolution originals to follow), guest quotes need her approval before going live.</span></div>
+
+<nav><div class="in">
+<a class="logo" href="#top"><b>by</b> Cece</a>
+<div class="links">
+<a href="#stays"><span lang="de">Unterkünfte</span><span lang="en">Stays</span></a>
+<a href="#amen"><span lang="de">Ausstattung</span><span lang="en">Amenities</span></a>
+<a href="#guests"><span lang="de">Gäste</span><span lang="en">Guests</span></a>
+<a href="#diani"><span lang="de">Lage</span><span lang="en">Location</span></a>
+<a href="#safe"><span lang="de">Sicherheit</span><span lang="en">Safety</span></a>
+</div>
+<button id="lang" type="button" aria-label="Sprache wechseln / switch language">EN</button>
+</div></nav>
+
+<header class="band" id="top"><div class="in">
+<div class="hero">
+<div>
+<div class="k">Diani Beach · Kenya</div>
+<h1><span lang="de">Garten-Cottages, ein paar Schritte vom Indischen Ozean</span><span lang="en">Garden cottages, a short walk from the Indian Ocean</span></h1>
+<p lang="de">Zwei ruhige Häuschen und ein Apartment an der Beach Road von Diani, eingerichtet und betreut von Cece. Ganz für dich, mit eigenem Patio, Garten und dem Strand in Gehweite.</p>
+<p lang="en">Two quiet cottages and an apartment on Diani's beach road, furnished and looked after by Cece. All yours, with a private patio, a garden and the beach within walking distance.</p>
+<div class="acts">
+<a class="btn solid" href="#stays"><span lang="de">Unterkunft wählen</span><span lang="en">Choose your stay</span></a>
+<a class="btn" href="#cece"><span lang="de">Cece kennenlernen</span><span lang="en">Meet Cece</span></a>
+</div>
+</div>
+<div class="art"><img src="img/haus1-05.webp" alt="Makuti-Sitzplatz vor dem Garten-Cottage / makuti shelter in front of the garden cottage" width="1200" height="900"></div>
+</div>
+<div class="facts">
+<div><strong>4,86</strong><span lang="de">Ø aus 451 Bewertungen</span><span lang="en">average of 451 reviews</span></div>
+<div><strong>Superhost</strong><span lang="de">seit 7 Jahren Gastgeberin</span><span lang="en">hosting for 7 years</span></div>
+<div><strong>&lt; 1 h</strong><span lang="de">Antwortzeit, 100 % Antwortrate</span><span lang="en">reply time, 100 % response rate</span></div>
+<div><strong>5–10 min</strong><span lang="de">zu Fuß zum Strand</span><span lang="en">walk to the beach</span></div>
+</div>
+</div></header>
+
+<section class="band navy" id="cece"><div class="in wel">
+<div>
+<h2><span lang="de">Willkommen bei Cece</span><span lang="en">Welcome from Cece</span></h2>
+<blockquote><span lang="de">Räume schaffen, in denen sich Gäste zu Hause fühlen.</span><span lang="en">Creating spaces where guests feel at home.</span></blockquote>
+</div>
+<div>
+<p lang="de">Cece wurde in Lodwar im Turkana-Land geboren, wuchs in Ostafrika auf und verbrachte einen Teil ihrer Kindheit auf Sansibar. Nach dem Studium in Nairobi kam sie 2015 zum ersten Mal nach Diani und zog 2018 ganz an die Küste, um sich Gastgewerbe und Immobilien zu widmen.</p>
+<p lang="en">Cece was born in Lodwar in Turkana, grew up across East Africa and spent part of her childhood on Zanzibar. After studying in Nairobi she first visited Diani in 2015 and moved to the coast in 2018 to work in hospitality and real estate.</p>
+<p lang="de">Heute kümmert sie sich persönlich um jede Anfrage und hat für jeden Gast Tipps für Strand, Essen und Ausflüge parat.</p>
+<p lang="en">Today she answers every enquiry herself and has tips ready for the beach, food and day trips.</p>
+<div class="sig">Cece</div>
+</div>
+</div></section>
+
+<section class="band" id="stays"><div class="in">
+<h2><span lang="de">Drei Unterkünfte, eine Gastgeberin</span><span lang="en">Three stays, one host</span></h2>
+<p lang="de">Gebucht wird sicher über Airbnb. Ein Klick auf „Auf Airbnb buchen“ führt direkt zum Inserat mit Preisen und freien Daten.</p>
+<p lang="en">Booking is handled safely through Airbnb. “Book on Airbnb” takes you straight to the listing with prices and availability.</p>
+<div class="stays" id="stayList"></div>
+<p class="small" lang="de">Bewertungen laut Airbnb, Stand Dezember 2026.</p>
+<p class="small" lang="en">Ratings as shown on Airbnb, December 2026.</p>
+</div></section>
+
+<section class="band alt" id="amen"><div class="in">
+<h2><span lang="de">Alles da für entspannte Tage</span><span lang="en">Everything for easy days</span></h2>
+<div class="am" id="amList"></div>
+<div class="strip" id="strip"></div>
+</div></section>
+
+<section class="band" id="guests"><div class="in">
+<h2><span lang="de">Was Gäste sagen</span><span lang="en">What guests say</span></h2>
+<div class="quotes">
+<figure><blockquote>“Perfect place to stay! … Cece is a wonderful host.”</blockquote><figcaption>Jan · <span lang="de">Okt. 2026</span><span lang="en">Oct 2026</span> · ★★★★★ · 1bedroom Hse (1)</figcaption></figure>
+<figure><blockquote>“Exactly as advertised and great host.”</blockquote><figcaption>Roba, Dubai · Nov. 2026 · ★★★★★ · 1bedroom Hse (1)</figcaption></figure>
+<figure><blockquote>“Wonderful host and amazing house.”</blockquote><figcaption>Ali · Sept. 2026 · ★★★★★ · 1bedroom Hse (1)</figcaption></figure>
+</div>
+<p class="small" style="margin-top:14px"><span lang="de">Wörtlich aus Airbnb-Bewertungen.</span><span lang="en">Quoted verbatim from Airbnb reviews.</span></p>
+<h3 style="margin-top:40px"><span lang="de">Worüber Gäste am häufigsten schreiben</span><span lang="en">What guests mention most</span></h3>
+<div class="themes" id="themeList"></div>
+<p class="small" style="margin-top:10px"><span lang="de">Anzahl Bewertungen pro Thema, laut Airbnb (1bedroom Hse 1).</span><span lang="en">Number of reviews per topic, per Airbnb (1bedroom Hse 1).</span></p>
+</div></section>
+
+<section class="band alt" id="diani"><div class="in loc">
+<div>
+<h2><span lang="de">Mitten in Diani, trotzdem ruhig</span><span lang="en">Central Diani, still quiet</span></h2>
+<p lang="de">Die Häuser liegen in einem ruhigen, eingezäunten Hof an der Beach Road. Weißer Sand, Cafés, Restaurants, Läden und ein Spital sind zu Fuß erreichbar, und direkt am Tor warten Tuk-Tuks und Boda Bodas.</p>
+<p lang="en">The cottages sit in a quiet, fenced compound on the beach road. White sand, cafés, restaurants, shops and a hospital are all walkable, and tuk-tuks and boda bodas wait right at the gate.</p>
+<p class="small" lang="de">Check-in ab 14:00, Check-out bis 11:00, Self-Check-in mit Personal vor Ort.</p>
+<p class="small" lang="en">Check-in from 2 pm, check-out by 11 am, self check-in with staff on site.</p>
+</div>
+<ul class="walk">
+<li><span lang="de">Strand von den Cottages</span><span lang="en">Beach from the cottages</span><b>5–10 min</b></li>
+<li><span lang="de">Diani Beach vom Apartment</span><span lang="en">Diani Beach from the apartment</span><b>ca. 350 m</b></li>
+<li><span><span lang="de">Carrefour (Supermarkt) mit dem neuen Café Gelato, gegenüber Java House, Diani Beach Road</span><span lang="en">Carrefour (supermarket) with the new Gelato café, opposite Java House, Diani Beach Road</span></span><b lang="de">folgt</b><b lang="en">tbc</b></li>
+<li><span><span lang="de">Tuk-Tuk: dreirädriges Motorrad-Taxi mit Dach für bis zu drei Personen, ideal für kurze Wege</span><span lang="en">Tuk-tuk: a covered three-wheeled motor taxi for up to three people, ideal for short trips</span></span><b lang="de">am Tor</b><b lang="en">at the gate</b></li>
+<li><span><span lang="de">Boda Boda: Motorrad-Taxi, man fährt hinten mit, schnell und günstig</span><span lang="en">Boda boda: motorbike taxi, you ride on the back, quick and cheap</span></span><b lang="de">am Tor</b><b lang="en">at the gate</b></li>
+</ul>
+</div></section>
+
+<section class="band" id="safe"><div class="in">
+<h2><span lang="de">Sicher ankommen, ruhig schlafen</span><span lang="en">Arrive safely, sleep soundly</span></h2>
+<div class="am" id="safeList"></div>
+<p class="small" style="margin-top:14px"><span lang="de">Angaben laut den Airbnb-Inseraten und der Gastgeberin.</span><span lang="en">As stated in the Airbnb listings and by the host.</span></p>
+</div></section>
+
+<section class="band navy"><div class="in bv">
+<div>
+<h2><span lang="de">Länger bleiben? Selbst besitzen.</span><span lang="en">Stay longer? Own a place.</span></h2>
+<p lang="de">Baobab View: neue Wohnungen in Diani, ebenfalls über Cece.</p>
+<p lang="en">Baobab View: new apartments in Diani, also through Cece.</p>
+</div>
+<a class="btn" style="color:#f3ecdd" href="#top" title="Link folgt"><span lang="de">Baobab View · Wohnungen kaufen</span><span lang="en">Baobab View · buy an apartment</span></a>
+</div></section>
+
+<dialog id="gal" aria-label="Fotos"><div class="gh"><h3 id="gt"></h3><button type="button" id="gp" aria-label="Zurück / previous">‹</button><button type="button" id="gn" aria-label="Weiter / next">›</button><button type="button" id="gx" aria-label="Schließen / close">✕</button></div><div class="gs" id="gs"></div><div class="gc" id="gc"></div></dialog>
+<footer class="band"><div class="in">
+<a class="logo" href="#top"><b>by</b> Cece</a>
+<div class="foot">
+<a href="https://www.airbnb.co.uk/rooms/39237286">1bedroom Hse (1)</a>
+<a href="https://www.airbnb.co.uk/rooms/46685478">1bedroom Hse (2)</a>
+<a href="https://www.airbnb.co.uk/rooms/1226049612458609380">2bedroom Apt</a>
+</div>
+<div><span lang="de">Diani Beach, Kenia</span><span lang="en">Diani Beach, Kenya</span></div>
+</div></footer>
+
+<script>
+{
+const stays=[
+{id:'39237286',name:'1bedroom Hse (1)',r:'4,85',n:201,fav:1,k:'haus1',c:28,cov:3,
+de:{t:'Garten-Cottage mit Makuti-Patio',g:'2 Gäste · 1 Schlafzimmer (Queen) · 1 Bad',l:['Ganzes Haus, privater Patio, Gartenblick','Hohe Decken, Lamellenfenster, Ventilatoren','Smart-TV mit Netflix, schnelles WLAN']},
+en:{t:'Garden cottage with makuti patio',g:'2 guests · 1 bedroom (queen) · 1 bath',l:['Whole house, private patio, garden view','High ceilings, louvre windows, fans','Smart TV with Netflix, fast Wi-Fi']}},
+{id:'46685478',name:'1bedroom Hse (2)',r:'4,83',n:76,fav:1,k:'haus2',c:21,cov:6,
+de:{t:'Das Schwester-Cottage im selben Garten',g:'2 Gäste · 1 Schlafzimmer (Queen) · 1 Bad',l:['„Less is more“-Interior, großes Schlafsofa','Voll ausgestattete Küche, Esstisch als Arbeitsplatz','Haustiere erlaubt, kostenloses Parken']},
+en:{t:'The sister cottage in the same garden',g:'2 guests · 1 bedroom (queen) · 1 bath',l:['“Less is more” interior, large sofa bed','Fully equipped kitchen, dining table as desk','Pets allowed, free parking']}},
+{id:'1226049612458609380',name:'2bedroom Apt',r:'4,93',n:61,fav:1,k:'apt',c:29,cov:3,
+de:{t:'Apartment mit Terrasse zwischen Palmen',g:'5 Gäste · 2 Schlafzimmer · 2 Bäder en suite',l:['Überdachte Terrasse für bis zu 6 Personen','Klimaanlage im Hauptschlafzimmer, Waschmaschine','Netflix und Prime, 2 Arbeitsplätze, Hochstuhl']},
+en:{t:'Apartment with a terrace among palms',g:'5 guests · 2 bedrooms · 2 en-suite baths',l:['Covered terrace for up to 6 people','Air conditioning in master bedroom, washer','Netflix and Prime, 2 workspaces, high chair']}}
+];
+const f=(k,i)=>`img/${k}-${String(i).padStart(2,'0')}.webp`;
+const pic=(s,L)=>`<button type="button" class="pic" data-g="${s.k}"><img loading="lazy" src="${f(s.k,s.cov)}" alt="${s.name}"><span>${s.c} ${L=='de'?'Fotos':'photos'}</span></button>`;
+const strip=[['haus1',7],['haus1',2],['haus2',1],['apt',1],['apt',4],['haus2',10]];
+const am={
+de:[['Ganzes Zuhause','Haus oder Apartment nur für dich'],['Schnelles WLAN','Arbeitsplatz am Esstisch'],['Küche','voll ausgestattet, Handtücher und Pflegeprodukte'],['Kühles Klima','hohe Decken, Ventilatoren, Entfeuchter'],['Garten','eingezäunt, mit privatem Patio'],['Streaming','Smart-TV mit Netflix'],['Parken','kostenlos auf dem Gelände'],['Haustiere','in den Cottages willkommen']],
+en:[['Entire home','the house or apartment is yours'],['Fast Wi-Fi','workspace at the dining table'],['Kitchen','fully equipped, towels and toiletries'],['Cool climate','high ceilings, fans, dehumidifier'],['Garden','fenced, with a private patio'],['Streaming','smart TV with Netflix'],['Parking','free on the premises'],['Pets','welcome in the cottages']]};
+const safe={
+de:[['Askari','Wachpersonal auf dem Gelände (Askari ist das Swahili-Wort für Wachmann)'],['Sichere Nachbarschaft','ruhiges Wohnviertel an der Beach Road'],['Kameras','Außenkameras auf dem Gelände, bei allen drei Unterkünften'],['Eingezäunt','Garten der Cottages vollständig umzäunt'],['Rund um die Uhr','bei den Cottages ist jederzeit jemand da, der dich hereinlässt'],['Erste Hilfe','Erste-Hilfe-Set in Haus 1 und im Apartment, Rauchmelder in Haus 1']],
+en:[['Askari','security guards on the premises (askari is Swahili for guard)'],['Safe neighbourhood','quiet residential area on the beach road'],['Cameras','exterior security cameras at all three stays'],['Fenced','the cottages’ garden is fully fenced'],['Around the clock','someone is always available to let you into the cottages'],['First aid','first aid kit in house 1 and the apartment, smoke alarm in house 1']]};
+const th=[['Gastfreundschaft','Hospitality',141],['Lage','Location',76],['Strand','Beach',63],['Sauberkeit','Cleanliness',44]];
+const draw=()=>{
+const L=document.body.classList.contains('en')?'en':'de';
+document.getElementById('stayList').innerHTML=stays.map(s=>{const t=s[L];return `<article class="stay">${pic(s,L)}<div class="b">
+<div class="rate"><span><span class="star">★</span> <b>${s.r}</b> · ${s.n} ${L=='de'?'Bewertungen':'reviews'}</span>${s.fav?`<span class="tag">Guest favourite</span>`:''}</div>
+<h3>${t.t}</h3><div class="small">${s.name} · ${t.g}</div><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul>
+<a class="btn solid" href="https://www.airbnb.co.uk/rooms/${s.id}">${L=='de'?'Auf Airbnb buchen':'Book on Airbnb'}</a></div></article>`}).join('');
+document.getElementById('safeList').innerHTML=safe[L].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+document.getElementById('amList').innerHTML=am[L].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+document.getElementById('themeList').innerHTML=th.map(x=>`<div class="bar"><span>${L=='de'?x[0]:x[1]}</span><span><i style="width:${x[2]/141*100}%"></i></span><span>${x[2]}</span></div>`).join('');
+document.getElementById('strip').innerHTML=strip.map(([k,i])=>`<button type="button" data-g="${k}" data-i="${i}"><img loading="lazy" src="${f(k,i)}" alt=""></button>`).join('');
+document.getElementById('lang').textContent=L=='de'?'EN':'DE';
+document.documentElement.lang=L;
+};
+document.getElementById('lang').addEventListener('click',()=>{document.body.classList.toggle('en');try{localStorage.setItem('bycece-lang',document.body.classList.contains('en')?'en':'de')}catch(e){}draw()});
+try{if(localStorage.getItem('bycece-lang')=='en')document.body.classList.add('en')}catch(e){}
+draw();
+const gal=document.getElementById('gal'),gs=document.getElementById('gs'),gc=document.getElementById('gc');let cur=null;
+const open=(k,i)=>{cur=stays.find(x=>x.k==k);document.getElementById('gt').textContent=cur.name;gs.innerHTML=Array.from({length:cur.c},(_,j)=>`<figure><img loading="lazy" src="${f(k,j+1)}" alt="${cur.name} ${j+1}"></figure>`).join('');gal.showModal();const t=gs.children[(i||1)-1];t&&t.scrollIntoView({block:'nearest',inline:'center'});cap()};
+const idx=()=>Math.round(gs.scrollLeft/gs.clientWidth);
+const cap=()=>{if(cur)gc.textContent=`${idx()+1} / ${cur.c}`};
+const go=d=>{const t=gs.children[Math.max(0,Math.min(cur.c-1,idx()+d))];t&&t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+gs.addEventListener('scroll',cap,{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)open(b.dataset.g,+b.dataset.i||1)});
+document.getElementById('gp').onclick=()=>go(-1);document.getElementById('gn').onclick=()=>go(1);document.getElementById('gx').onclick=()=>gal.close();
+gal.addEventListener('click',e=>{if(e.target==gal)gal.close()});
+gal.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+}
+</script>
+</body>
+</html>
