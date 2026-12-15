@@ -81,7 +81,7 @@ dialog::backdrop{background:rgba(5,10,20,.85)}
 .am div:hover{transform:translateY(-4px);box-shadow:0 14px 28px -16px rgba(20,35,58,.45);border-color:var(--leaf);background:light-dark(#e6eed6,#20372f)}
 .am div:hover b{color:var(--leaf)}
 .am b{transition:color .35s}
-.anim .am>div.rv.in:hover{transform:translateY(-4px)}
+.anim .am>div.rv.on:hover{transform:translateY(-4px)}
 .anim .am>div.rv{transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,background .35s}
 .am b{display:block;font-family:"Bodoni Moda",serif;font-size:21px;font-weight:400;margin-bottom:4px}
 .am span{font-size:14px;color:var(--soft)}
@@ -145,25 +145,25 @@ nav .logo::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1
 @keyframes artin{from{opacity:0;clip-path:inset(12% 0 0 0 round 28px 28px 200px 28px)}to{opacity:1;clip-path:inset(0 0 0 0 round 28px 28px 200px 28px)}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 .anim .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
-.anim .rv.in{opacity:1;transform:none}
+.anim .rv.on{opacity:1;transform:none}
 .anim .sig{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1) .3s}
-.anim .sig.in{clip-path:inset(0 0 0 0)}
+.anim .sig.on{clip-path:inset(0 0 0 0)}
 .anim .bar i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.anim .themes.in .bar i{transform:none}
-.anim .themes.in .bar:nth-child(2) i{transition-delay:.12s}.anim .themes.in .bar:nth-child(3) i{transition-delay:.24s}.anim .themes.in .bar:nth-child(4) i{transition-delay:.36s}
+.anim .themes.on .bar i{transform:none}
+.anim .themes.on .bar:nth-child(2) i{transition-delay:.12s}.anim .themes.on .bar:nth-child(3) i{transition-delay:.24s}.anim .themes.on .bar:nth-child(4) i{transition-delay:.36s}
 .zebra>svg{animation:elw 8s ease-in-out 4s infinite}
 @keyframes elw{0%,86%,100%{transform:none}88%{transform:translateY(-6px) rotate(-6deg)}90%{transform:rotate(4deg)}92%{transform:translateY(-3px) rotate(-3deg)}94%{transform:none}}
 .zebra .bub::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #25d366;animation:wap 2.6s ease-out infinite}
 @keyframes wap{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
 .ztxt{animation:up .6s ease-out 2.2s both}
 @media(prefers-reduced-motion:reduce){.anim *,.anim *::before,.anim *::after,nav .logo::after,.zebra>svg,.zebra .bub::after,.ztxt{animation:none!important;transition:none!important}.anim .rv,.anim .hero h1 .w{opacity:1;transform:none;filter:none}.anim .sig,.anim nav .logo .cc{clip-path:none}.anim .bar i{transform:none}nav .logo::after{transform:scaleX(.55)}}
-.trail{position:relative;height:84px;margin-top:22px;border-bottom:2px solid light-dark(#9fb98a,#4f7a56);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M2 12 Q4 5 3 1 M7 12 Q8 6 10 3 M14 12 Q13 7 15 4 M22 12 Q24 6 23 2 M29 12 Q30 7 33 5 M35 12 Q34 6 36 3' stroke='%2378a066' stroke-width='1.3' fill='none'/%3E%3C/svg%3E") repeat-x left bottom/40px 12px}
-.walker{position:absolute;bottom:4px;left:0;width:96px;animation:walk 34s linear infinite alternate}
+.trail{position:relative;height:104px;margin-top:22px;border-bottom:2px solid light-dark(#9fb98a,#4f7a56);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M3 12 Q5 7 2 2 Q6 6 6 12Z M11 12 Q12 6 15 3 Q13 8 14 12Z M24 12 Q26 8 24 4 Q28 8 27 12Z M33 12 Q33 7 37 5 Q35 9 36 12Z' fill='%2378a066' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x left bottom/40px 12px}
+.walker{position:absolute;bottom:2px;left:0;width:120px;animation:walk 34s linear infinite alternate}
 .walker.z{animation-duration:30s;animation-delay:-9s}
 .walker>div{animation:face 68s steps(1) infinite}
 .walker.z>div{animation-duration:60s;animation-delay:-9s}
 .walker svg{width:100%;height:auto;overflow:visible}
-@keyframes walk{to{left:calc(100% - 96px)}}
+@keyframes walk{to{left:calc(100% - 120px)}}
 @keyframes face{0%{transform:scaleX(-1)}50%{transform:scaleX(1)}}
 .ani .lg{transform-box:fill-box;transform-origin:50% 0;animation:leg .5s ease-in-out infinite alternate}
 .ani .f1,.ani .h2{animation-direction:alternate-reverse}
@@ -172,7 +172,7 @@ nav .logo::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1
 @keyframes leg{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 @keyframes bob{to{transform:translateY(-2px)}}
 @keyframes tl{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
-@media(prefers-reduced-motion:reduce){.walker,.walker>div,.ani *{animation:none!important}.walker{left:calc(50% - 48px)}}
+@media(prefers-reduced-motion:reduce){.walker,.walker>div,.ani *{animation:none!important}.walker{left:calc(50% - 60px)}}
 footer{background:var(--navy);color:#cfd5df;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer .logo{color:#f3ecdd}
@@ -434,7 +434,7 @@ draw();
 {const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
 for(const h of document.querySelectorAll('.hero h1 span[lang]')){let i=0;h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w" style="--i:${i++}">${w}</span>`).join(' ')}
 const sel='section h2, section > .in > p, .stay, .am > div, .quotes figure, .walk li, .strip button, form, .bv > *';
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='0s'},1500)}},{rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('on');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='0s'},1500)}},{rootMargin:'0px 0px -8% 0px'});
 const mark=()=>{for(const p of document.querySelectorAll('.stays,.am,.quotes,.walk,.strip')){[...p.children].forEach((c,i)=>c.style.setProperty('--d',i%6))}for(const el of document.querySelectorAll(sel)){if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}}for(const el of document.querySelectorAll('.sig,.themes'))io.observe(el)};
 mark();document.getElementById('lang').addEventListener('click',()=>setTimeout(mark,0));
 const fact=document.querySelector('.facts strong');if(fact&&!R){const t=4.86;let st=null;const step=ts=>{st??=ts;const p=Math.min(1,(ts-st)/1400),v=t*(1-(1-p)**3);fact.textContent=v.toFixed(2).replace('.',',');if(p<1)requestAnimationFrame(step)};setTimeout(()=>requestAnimationFrame(step),900)}}
