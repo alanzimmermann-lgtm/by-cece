@@ -214,22 +214,22 @@ footer .logo{color:#f3ecdd}
 .foot a{margin-right:18px}
 
 /* Herz läuft zur Makuti-Hütte */
-.htrail{position:relative;height:64px;margin-top:44px;border-bottom:1.5px solid light-dark(#9fb98a,#4f7a56);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Cpath d='M3 8 Q4 4 2 1 Q5 4 5 8Z M13 8 Q14 4 16 2 Q14 5 15 8Z M23 8 Q24 5 22 2 Q26 5 25 8Z' fill='%2378a066' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x left bottom/30px 8px}
+.htrail{--hut:68px;--hw:30px;position:relative;height:64px;margin-top:44px;border-bottom:1.5px solid light-dark(#9fb98a,#4f7a56);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Cpath d='M3 8 Q4 4 2 1 Q5 4 5 8Z M13 8 Q14 4 16 2 Q14 5 15 8Z M23 8 Q24 5 22 2 Q26 5 25 8Z' fill='%2378a066' fill-opacity='.7'/%3E%3C/svg%3E") repeat-x left bottom/30px 8px}
 .htrail+.facts{margin-top:0;border-top:0;padding-top:24px}
-.htrail .hut{position:absolute;right:0;bottom:0;width:68px;height:auto;overflow:visible}
-.hw{position:absolute;left:0;bottom:1px;width:30px;animation:hgo 14s linear infinite}
+.htrail .hut{position:absolute;right:0;bottom:0;width:var(--hut);height:auto;overflow:visible}
+.hw{position:absolute;left:0;bottom:1px;width:var(--hw);transform-origin:50% 100%;animation:hgo 14s linear infinite;z-index:1}
 .hb{animation:hop .5s ease-in-out infinite alternate}
 .hrt{width:100%;height:auto;display:block;overflow:visible}
 .hl{transform-box:fill-box;transform-origin:50% 0;animation:leg .5s ease-in-out infinite alternate}
 .hl.l2{animation-direction:alternate-reverse}
 .hwin{animation:hwin 14s linear infinite}
 .hpuff{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:hpuff 14s ease-out infinite}
-@keyframes hgo{0%{left:0;opacity:0;transform:scale(1)}4%{opacity:1}74%{left:calc(100% - 82px);opacity:1;transform:scale(1)}80%{left:calc(100% - 54px);opacity:0;transform:scale(.45)}100%{left:calc(100% - 54px);opacity:0;transform:scale(.45)}}
+@keyframes hgo{0%{left:0;opacity:0;transform:scale(1)}4%{opacity:1}72%{left:calc(100% - var(--hut) - var(--hw));opacity:1;transform:scale(1)}76%{left:calc(100% - var(--hut)*.5 - var(--hw)*.5);opacity:1;transform:scale(.8)}80%{left:calc(100% - var(--hut)*.5 - var(--hw)*.5);opacity:0;transform:scale(.3)}100%{left:calc(100% - var(--hut)*.5 - var(--hw)*.5);opacity:0;transform:scale(.3)}}
 @keyframes hop{to{transform:translateY(-3px)}}
 @keyframes hwin{0%,79%{fill:#4a2e17}83%,95%{fill:#f2c14e}100%{fill:#4a2e17}}
 @keyframes hpuff{0%,81%{opacity:0;transform:translateY(6px) scale(.5)}86%{opacity:1;transform:translateY(0) scale(1)}97%{opacity:0;transform:translateY(-14px) scale(1.15)}100%{opacity:0}}
-@media(max-width:600px){.htrail{height:54px;margin-top:36px}.htrail .hut{width:56px}.hw{width:25px}}
-@media(prefers-reduced-motion:reduce){.hw,.hb,.hl,.hwin,.hpuff{animation:none!important}.hw{left:calc(100% - 100px)}}
+@media(max-width:600px){.htrail{--hut:56px;--hw:25px;height:54px;margin-top:36px}}@media(max-width:380px){.htrail{--hut:50px;--hw:22px}}
+@media(prefers-reduced-motion:reduce){.hw,.hb,.hl,.hwin,.hpuff{animation:none!important}.hw{left:calc(100% - var(--hut) - var(--hw) - 8px)}}
 </style>
 <script>document.documentElement.classList.add("anim")</script>
 </head>
