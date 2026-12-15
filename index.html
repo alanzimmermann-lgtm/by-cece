@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>by Cece</title>
-<meta name="claude:search" content="A bilingual (German and English) holiday rental website for garden cottages and an apartment near a tropical beach. Visitors read about the host, compare three stays with their ratings and book through Airbnb links. Ivory, navy and gold with photos of garden cottages, a makuti shelter and a bright apartment, plus a swipeable photo gallery per stay, set in a Bodoni serif and Montserrat.">
+<meta name="claude:search" content="A bilingual (German and English) holiday rental website for garden cottages and an apartment near a tropical beach. Visitors read about the host, compare three stays with their ratings, pick dates in a booking request form and contact the host on WhatsApp through a floating zebra button. Ivory, navy and gold with photos of garden cottages, a makuti shelter and a bright apartment, plus a swipeable photo gallery per stay, set in a Bodoni serif and Montserrat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,6 +101,27 @@ dialog::backdrop{background:rgba(5,10,20,.85)}
 .walk li>span{max-width:46ch}.walk li b{font-family:"Bodoni Moda",serif;font-weight:400;font-size:22px;color:var(--gold);white-space:nowrap}
 .bv{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .bv h2{margin:0}
+.req{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:820px){.req{grid-template-columns:1fr}}
+form{background:#fbf6ec;color:#14233a;border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:6px}
+form label{font-size:14px;font-weight:600;margin-top:8px;display:block}
+form input,form select,form textarea{font:16px Montserrat,sans-serif;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #d9c9a6;border-radius:12px;background:#fff;color:#14233a;color-scheme:light}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid #a8812f;outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:440px){.two{grid-template-columns:1fr}}
+form .btn{justify-self:start;margin-top:10px;background:#a8812f;border-color:#a8812f;color:#fff}
+form .err{display:block;min-height:0;font-size:13px;color:#b0402a;margin-top:2px}
+form [aria-invalid=true]{border-color:#b0402a}
+.rinfo{font-size:14px;margin:6px 0 0;color:#8c4129;white-space:pre-line;max-width:none}
+.rinfo.ok{color:#3f6b4a}
+.zebra{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:8px;text-decoration:none;filter:drop-shadow(0 8px 16px rgba(20,35,58,.35))}
+.zebra>svg{width:64px;height:64px;transition:transform .3s}
+.zebra:hover>svg{transform:rotate(-8deg) scale(1.06)}
+.zebra .bub{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#25d366;display:grid;place-items:center;border:2px solid #fbf6ec}
+.zebra .bub svg{width:15px;height:15px}
+.ztxt{order:-1;background:#14233a;color:#f3ecdd;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
+@media(max-width:600px){.ztxt{display:none}}
+@media(prefers-reduced-motion:reduce){.zebra>svg{transition:none}}
 footer{background:var(--navy);color:#cfd5df;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer .logo{color:#f3ecdd}
@@ -118,6 +139,7 @@ footer .logo{color:#f3ecdd}
 <a href="#guests"><span lang="de">Gäste</span><span lang="en">Guests</span></a>
 <a href="#diani"><span lang="de">Lage</span><span lang="en">Location</span></a>
 <a href="#safe"><span lang="de">Sicherheit</span><span lang="en">Safety</span></a>
+<a href="#anfrage"><span lang="de">Anfragen</span><span lang="en">Request</span></a>
 </div>
 <button id="lang" type="button" aria-label="Sprache wechseln / switch language">EN</button>
 </div></nav>
@@ -160,8 +182,8 @@ footer .logo{color:#f3ecdd}
 
 <section class="band" id="stays"><div class="in">
 <h2><span lang="de">Drei Unterkünfte, eine Gastgeberin</span><span lang="en">Three stays, one host</span></h2>
-<p lang="de">Gebucht wird sicher über Airbnb. Ein Klick auf „Auf Airbnb buchen“ führt direkt zum Inserat mit Preisen und freien Daten.</p>
-<p lang="en">Booking is handled safely through Airbnb. “Book on Airbnb” takes you straight to the listing with prices and availability.</p>
+<p lang="de">Wähle deine Unterkunft und deine Daten. Cece meldet sich persönlich mit Verfügbarkeit und Preis, meist innerhalb einer Stunde.</p>
+<p lang="en">Pick your stay and your dates. Cece replies personally with availability and price, usually within an hour.</p>
 <div class="stays" id="stayList"></div>
 <p class="small" lang="de">Bewertungen laut Airbnb, Stand Dezember 2026.</p>
 <p class="small" lang="en">Ratings as shown on Airbnb, December 2026.</p>
@@ -203,6 +225,35 @@ footer .logo{color:#f3ecdd}
 </ul>
 </div></section>
 
+<section class="band navy" id="anfrage"><div class="in req">
+<div>
+<h2><span lang="de">Buchung anfragen</span><span lang="en">Request a booking</span></h2>
+<p lang="de">Unverbindlich: Deine Anfrage geht direkt an Cece. Sie bestätigt Verfügbarkeit und Preis und schickt dir die Zahlungsdetails.</p>
+<p lang="en">No obligation: your request goes straight to Cece. She confirms availability and price and sends you the payment details.</p>
+<p><a class="btn wa-link" href="#" style="color:#f3ecdd"><span lang="de">Lieber per WhatsApp schreiben</span><span lang="en">Rather message on WhatsApp</span></a></p>
+</div>
+<form id="req" novalidate>
+<label for="r-stay"><span lang="de">Unterkunft</span><span lang="en">Stay</span></label>
+<select id="r-stay" name="stay"></select><small class="err" id="e-stay"></small>
+<div class="two">
+<div><label for="r-in"><span lang="de">Anreise</span><span lang="en">Check-in</span></label><input id="r-in" name="in" type="date" required><small class="err" id="e-in"></small></div>
+<div><label for="r-out"><span lang="de">Abreise</span><span lang="en">Check-out</span></label><input id="r-out" name="out" type="date" required><small class="err" id="e-out"></small></div>
+</div>
+<div class="two">
+<div><label for="r-guests"><span lang="de">Gäste</span><span lang="en">Guests</span></label><input id="r-guests" name="guests" type="number" inputmode="numeric" min="1" max="2" value="2" required><small class="err" id="e-guests"></small></div>
+<div><label for="r-name">Name</label><input id="r-name" name="name" type="text" autocomplete="name" required><small class="err" id="e-name"></small></div>
+</div>
+<div class="two">
+<div><label for="r-mail"><span lang="de">E-Mail</span><span lang="en">Email</span></label><input id="r-mail" name="mail" type="email" autocomplete="email" required><small class="err" id="e-mail"></small></div>
+<div><label for="r-tel"><span lang="de">Telefon / WhatsApp (mit Ländervorwahl)</span><span lang="en">Phone / WhatsApp (with country code)</span></label><input id="r-tel" name="tel" type="tel" autocomplete="tel" placeholder="+49 170 1234567" required><small class="err" id="e-tel"></small></div>
+</div>
+<label for="r-msg"><span lang="de">Nachricht (optional)</span><span lang="en">Message (optional)</span></label>
+<textarea id="r-msg" name="msg" rows="3"></textarea>
+<p id="r-info" class="rinfo" aria-live="polite"></p>
+<button class="btn solid" type="submit"><span lang="de">Anfrage per E-Mail senden</span><span lang="en">Send request by email</span></button>
+</form>
+</div></section>
+
 <section class="band" id="safe"><div class="in">
 <h2><span lang="de">Sicher ankommen, ruhig schlafen</span><span lang="en">Arrive safely, sleep soundly</span></h2>
 <div class="am" id="safeList"></div>
@@ -219,12 +270,27 @@ footer .logo{color:#f3ecdd}
 </div></section>
 
 <dialog id="gal" aria-label="Fotos"><div class="gh"><h3 id="gt"></h3><button type="button" id="gp" aria-label="Zurück / previous">‹</button><button type="button" id="gn" aria-label="Weiter / next">›</button><button type="button" id="gx" aria-label="Schließen / close">✕</button></div><div class="gs" id="gs"></div><div class="gc" id="gc"></div></dialog>
+<a class="zebra wa-link" href="#" aria-label="WhatsApp an Cece / WhatsApp Cece">
+<svg viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="31" fill="#fbf6ec"/>
+<path d="M20 12 L24 24 L18 22Z M44 12 L40 24 L46 22Z" fill="#14233a"/>
+<path d="M22 22 Q32 14 42 22 L44 40 Q44 54 32 56 Q20 54 20 40Z" fill="#fff" stroke="#14233a" stroke-width="2"/>
+<path d="M27 15 Q32 10 37 15 L36 22 Q32 18 28 22Z" fill="#14233a"/>
+<path d="M21 28 Q26 27 29 30 M43 28 Q38 27 35 30 M20.5 35 Q25 34 27 37 M43.5 35 Q39 34 37 37 M22 25 Q32 22 42 25" stroke="#14233a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="32" cy="48" rx="9" ry="7" fill="#3a3f4b"/>
+<circle cx="29" cy="47" r="1.4" fill="#fbf6ec"/><circle cx="35" cy="47" r="1.4" fill="#fbf6ec"/>
+<circle cx="26.5" cy="33" r="2.4" fill="#14233a"/><circle cx="37.5" cy="33" r="2.4" fill="#14233a"/>
+<circle cx="27.2" cy="32.2" r=".8" fill="#fff"/><circle cx="38.2" cy="32.2" r=".8" fill="#fff"/>
+</svg>
+<span class="bub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span>
+<span class="ztxt"><span lang="de">Frag Cece</span><span lang="en">Ask Cece</span></span>
+</a>
+
 <footer class="band"><div class="in">
 <a class="logo" href="#top"><b>by</b> Cece</a>
 <div class="foot">
-<a href="https://www.airbnb.co.uk/rooms/39237286">1bedroom Hse (1)</a>
-<a href="https://www.airbnb.co.uk/rooms/46685478">1bedroom Hse (2)</a>
-<a href="https://www.airbnb.co.uk/rooms/1226049612458609380">2bedroom Apt</a>
+<a href="#anfrage"><span lang="de">Buchung anfragen</span><span lang="en">Request a booking</span></a>
+<a href="#" class="wa-link">WhatsApp</a>
 </div>
 <div><span lang="de">Diani Beach, Kenia</span><span lang="en">Diani Beach, Kenya</span></div>
 </div></footer>
@@ -232,13 +298,13 @@ footer .logo{color:#f3ecdd}
 <script>
 {
 const stays=[
-{id:'39237286',name:'1bedroom Hse (1)',r:'4,85',n:201,fav:1,k:'haus1',c:28,cov:3,
+{id:'39237286',name:'1bedroom Hse (1)',r:'4,85',n:201,fav:1,k:'haus1',c:28,cov:3,max:2,
 de:{t:'Garten-Cottage mit Makuti-Patio',g:'2 Gäste · 1 Schlafzimmer (Queen) · 1 Bad',l:['Ganzes Haus, privater Patio, Gartenblick','Hohe Decken, Lamellenfenster, Ventilatoren','Smart-TV mit Netflix, schnelles WLAN']},
 en:{t:'Garden cottage with makuti patio',g:'2 guests · 1 bedroom (queen) · 1 bath',l:['Whole house, private patio, garden view','High ceilings, louvre windows, fans','Smart TV with Netflix, fast Wi-Fi']}},
-{id:'46685478',name:'1bedroom Hse (2)',r:'4,83',n:76,fav:1,k:'haus2',c:21,cov:6,
+{id:'46685478',name:'1bedroom Hse (2)',r:'4,83',n:76,fav:1,k:'haus2',c:21,cov:6,max:2,
 de:{t:'Das Schwester-Cottage im selben Garten',g:'2 Gäste · 1 Schlafzimmer (Queen) · 1 Bad',l:['„Less is more“-Interior, großes Schlafsofa','Voll ausgestattete Küche, Esstisch als Arbeitsplatz','Haustiere erlaubt, kostenloses Parken']},
 en:{t:'The sister cottage in the same garden',g:'2 guests · 1 bedroom (queen) · 1 bath',l:['“Less is more” interior, large sofa bed','Fully equipped kitchen, dining table as desk','Pets allowed, free parking']}},
-{id:'1226049612458609380',name:'2bedroom Apt',r:'4,93',n:61,fav:1,k:'apt',c:29,cov:3,
+{id:'1226049612458609380',name:'2bedroom Apt',r:'4,93',n:61,fav:1,k:'apt',c:29,cov:3,max:5,
 de:{t:'Apartment mit Terrasse zwischen Palmen',g:'5 Gäste · 2 Schlafzimmer · 2 Bäder en suite',l:['Überdachte Terrasse für bis zu 6 Personen','Klimaanlage im Hauptschlafzimmer, Waschmaschine','Netflix und Prime, 2 Arbeitsplätze, Hochstuhl']},
 en:{t:'Apartment with a terrace among palms',g:'5 guests · 2 bedrooms · 2 en-suite baths',l:['Covered terrace for up to 6 people','Air conditioning in master bedroom, washer','Netflix and Prime, 2 workspaces, high chair']}}
 ];
@@ -257,7 +323,7 @@ const L=document.body.classList.contains('en')?'en':'de';
 document.getElementById('stayList').innerHTML=stays.map(s=>{const t=s[L];return `<article class="stay">${pic(s,L)}<div class="b">
 <div class="rate"><span><span class="star">★</span> <b>${s.r}</b> · ${s.n} ${L=='de'?'Bewertungen':'reviews'}</span>${s.fav?`<span class="tag">Guest favourite</span>`:''}</div>
 <h3>${t.t}</h3><div class="small">${s.name} · ${t.g}</div><ul>${t.l.map(x=>`<li>${x}</li>`).join('')}</ul>
-<a class="btn solid" href="https://www.airbnb.co.uk/rooms/${s.id}">${L=='de'?'Auf Airbnb buchen':'Book on Airbnb'}</a></div></article>`}).join('');
+<a class="btn solid" href="#anfrage" data-stay="${s.k}">${L=='de'?'Buchung anfragen':'Request booking'}</a></div></article>`}).join('');
 document.getElementById('safeList').innerHTML=safe[L].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
 document.getElementById('amList').innerHTML=am[L].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
 document.getElementById('themeList').innerHTML=th.map(x=>`<div class="bar"><span>${L=='de'?x[0]:x[1]}</span><span><i style="width:${x[2]/141*100}%"></i></span><span>${x[2]}</span></div>`).join('');
@@ -268,6 +334,43 @@ document.documentElement.lang=L;
 document.getElementById('lang').addEventListener('click',()=>{document.body.classList.toggle('en');try{localStorage.setItem('bycece-lang',document.body.classList.contains('en')?'en':'de')}catch(e){}draw()});
 try{if(localStorage.getItem('bycece-lang')=='en')document.body.classList.add('en')}catch(e){}
 draw();
+const CECE_MAIL='', CECE_WA='';
+const L=()=>document.body.classList.contains('en')?'en':'de';
+const sel=document.getElementById('r-stay');
+const fillSel=()=>{const v=sel.value;sel.innerHTML=stays.map(s=>`<option value="${s.k}">${s.name} · ${s[L()].t}</option>`).join('');if(v)sel.value=v};
+fillSel();
+document.getElementById('lang').addEventListener('click',fillSel);
+const today=new Date();const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const rin=document.getElementById('r-in'),rout=document.getElementById('r-out');
+rin.min=ymd(today);rout.min=ymd(today);
+rin.addEventListener('change',()=>{if(!rin.value)return;const d=new Date(rin.value+'T12:00');d.setDate(d.getDate()+1);rout.min=ymd(d);if(!rout.value||rout.value<=rin.value)rout.value=ymd(d)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stay]');if(b){sel.value=b.dataset.stay;sel.dispatchEvent(new Event('change'))}});
+const waText=()=>L()=='de'?'Hallo Cece, ich interessiere mich für eine Unterkunft in Diani.':'Hi Cece, I am interested in a stay in Diani.';
+for(const a of document.querySelectorAll('.wa-link')){a.addEventListener('click',e=>{if(!CECE_WA){e.preventDefault();const i=document.getElementById('r-info');i.className='rinfo';i.textContent=L()=='de'?'WhatsApp-Nummer folgt in Kürze.':'WhatsApp number coming soon.';document.getElementById('anfrage').scrollIntoView();return}a.href=`https://wa.me/${CECE_WA}?text=${encodeURIComponent(waText())}`;a.target='_blank';a.rel='noopener'})}
+const fm=document.getElementById('req');
+const T=(de,en)=>L()=='de'?de:en;
+const rules={
+stay:()=>stays.some(x=>x.k==sel.value)?'':T('Bitte eine Unterkunft wählen.','Please choose a stay.'),
+in:()=>{const v=rin.value;if(!v)return T('Bitte Anreisedatum wählen.','Please choose a check-in date.');if(v<ymd(new Date()))return T('Die Anreise darf nicht in der Vergangenheit liegen.','Check-in cannot be in the past.');const max=new Date();max.setFullYear(max.getFullYear()+2);if(v>ymd(max))return T('Anfragen sind bis zu 2 Jahre im Voraus möglich.','Requests up to 2 years ahead.');return ''},
+out:()=>{const v=rout.value;if(!v)return T('Bitte Abreisedatum wählen.','Please choose a check-out date.');if(rin.value&&v<=rin.value)return T('Die Abreise muss nach der Anreise liegen.','Check-out must be after check-in.');if(rin.value&&(new Date(v)-new Date(rin.value))/864e5>90)return T('Maximal 90 Nächte pro Anfrage.','At most 90 nights per request.');return ''},
+guests:()=>{const g=+fm.guests.value,m=(stays.find(x=>x.k==sel.value)||{max:5}).max;if(!Number.isInteger(g)||g<1)return T('Bitte mindestens 1 Person angeben.','At least 1 guest.');if(g>m)return T(`Diese Unterkunft ist für höchstens ${m} Personen.`,`This stay sleeps at most ${m}.`);return ''},
+name:()=>{const v=fm.name.value.trim();if(v.length<3||!/^[\p{L}][\p{L}\p{M}' .-]*\s+[\p{L}][\p{L}\p{M}' .-]*$/u.test(v))return T('Bitte Vor- und Nachnamen angeben (nur Buchstaben).','Please enter first and last name (letters only).');return ''},
+mail:()=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(fm.mail.value.trim())?'':T('Bitte eine gültige E-Mail-Adresse angeben, z. B. name@beispiel.de.','Please enter a valid email, e.g. name@example.com.'),
+tel:()=>{const v=fm.tel.value.replace(/[\s()\/-]/g,'');return /^(\+|00)[1-9]\d{7,14}$/.test(v)?'':T('Bitte Telefonnummer mit Ländervorwahl angeben, z. B. +49 170 1234567 oder +254 712 345678.','Please enter a phone number with country code, e.g. +254 712 345678.')}};
+const ids={stay:'r-stay',in:'r-in',out:'r-out',guests:'r-guests',name:'r-name',mail:'r-mail',tel:'r-tel'};
+const check=k=>{const m=rules[k]();const el=document.getElementById(ids[k]);el.setAttribute('aria-invalid',m?'true':'false');document.getElementById('e-'+k).textContent=m;return !m};
+for(const k in ids){const el=document.getElementById(ids[k]);el.addEventListener('blur',()=>check(k));el.addEventListener('change',()=>{check(k);if(k=='stay'||k=='in')(check('guests'),rout.value&&check('out'))})}
+sel.addEventListener('change',()=>{fm.guests.max=(stays.find(x=>x.k==sel.value)||{max:5}).max});
+fm.addEventListener('submit',e=>{e.preventDefault();const f=fm,i=document.getElementById('r-info');
+const bad=Object.keys(ids).filter(k=>!check(k));
+if(bad.length){i.className='rinfo';i.textContent=T('Bitte die markierten Felder prüfen.','Please check the highlighted fields.');document.getElementById(ids[bad[0]]).focus();return}
+const s=stays.find(x=>x.k==sel.value);const n=Math.round((new Date(rout.value)-new Date(rin.value))/864e5);
+const fmt=v=>new Date(v+'T12:00').toLocaleDateString(L()=='de'?'de-DE':'en-GB');
+const subj=`Buchungsanfrage ${s.name}: ${fmt(rin.value)} – ${fmt(rout.value)}`;
+const body=[`Unterkunft / Stay: ${s.name}`,`Anreise / Check-in: ${fmt(rin.value)}`,`Abreise / Check-out: ${fmt(rout.value)} (${n} ${n==1?'Nacht':'Nächte'})`,`Gäste / Guests: ${f.guests.value}`,`Name: ${f.name.value.trim()}`,`E-Mail: ${f.mail.value}`,`Telefon: ${f.tel.value}`,'',f.msg.value].join('\n');
+if(!CECE_MAIL){i.className='rinfo ok';i.textContent=(L()=='de'?'Vorschau (Ceces E-Mail-Adresse wird noch eingetragen):\n\n':'Preview (Cece’s email address still to be added):\n\n')+subj+'\n'+body;return}
+location.href=`mailto:${CECE_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+i.className='rinfo ok';i.textContent=L()=='de'?`Dein E-Mail-Programm öffnet sich mit der fertigen Anfrage. Falls nicht, schreib direkt an ${CECE_MAIL}.`:`Your email app opens with the request. If not, write to ${CECE_MAIL}.`});
 const gal=document.getElementById('gal'),gs=document.getElementById('gs'),gc=document.getElementById('gc');let cur=null;
 const open=(k,i)=>{cur=stays.find(x=>x.k==k);document.getElementById('gt').textContent=cur.name;gs.innerHTML=Array.from({length:cur.c},(_,j)=>`<figure><img loading="lazy" src="${f(k,j+1)}" alt="${cur.name} ${j+1}"></figure>`).join('');gal.showModal();const t=gs.children[(i||1)-1];t&&t.scrollIntoView({block:'nearest',inline:'center'});cap()};
 const idx=()=>Math.round(gs.scrollLeft/gs.clientWidth);
