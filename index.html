@@ -292,7 +292,7 @@ footer .logo{color:#f3ecdd}
 <a href="#anfrage"><span lang="de">Buchung anfragen</span><span lang="en">Request a booking</span></a>
 <a href="#" class="wa-link">WhatsApp</a>
 </div>
-<div><span lang="de">Diani Beach, Kenia</span><span lang="en">Diani Beach, Kenya</span></div>
+<div><span lang="de">Diani Beach, Kenia</span><span lang="en">Diani Beach, Kenya</span><br>info@cececonsult.com · +254 113 056 580</div>
 </div></footer>
 
 <script>
@@ -334,7 +334,7 @@ document.documentElement.lang=L;
 document.getElementById('lang').addEventListener('click',()=>{document.body.classList.toggle('en');try{localStorage.setItem('bycece-lang',document.body.classList.contains('en')?'en':'de')}catch(e){}draw()});
 try{if(localStorage.getItem('bycece-lang')=='en')document.body.classList.add('en')}catch(e){}
 draw();
-const CECE_MAIL='', CECE_WA='';
+const CECE_MAIL='info@cececonsult.com', CECE_WA='254113056580';
 const L=()=>document.body.classList.contains('en')?'en':'de';
 const sel=document.getElementById('r-stay');
 const fillSel=()=>{const v=sel.value;sel.innerHTML=stays.map(s=>`<option value="${s.k}">${s.name} · ${s[L()].t}</option>`).join('');if(v)sel.value=v};
